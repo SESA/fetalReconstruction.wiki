@@ -5,5 +5,5 @@ sudo apt-get install cmake libgsl0-dev libboost-dev libtbb-dev libboost-program-
 
 **MPI Stuff:  
 sudo apt-get update  
-sudo apt-get install build-essential –y 
+sudo apt-get install build-essential –y  
 sudo apt-get install openmpi-bin openmpi-checkpoint openmpi-common openmpi-doc libopenmpi-dev -y
