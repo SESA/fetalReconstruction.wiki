@@ -2,16 +2,16 @@ This is just a simple guideline using fetalReconstruction as an example for how 
 
 1. Decided to extract the StackRegistration function to port to EbbRT:  
      #define NOMINMAX
-#define _USE_MATH_DEFINES
+     #define _USE_MATH_DEFINES
 
-#include <irtkImage.h>
-#include <irtkTransformation.h>
-#include <irtkGaussianBlurring.h>
+     #include <irtkImage.h>
+     #include <irtkTransformation.h>
+     #include <irtkGaussianBlurring.h>
 
-#include <vector>
+     #include <vector>
 
-#include <irtkResampling.h>
-#include <irtkRegistration.h>
+     #include <irtkResampling.h>
+     #include <irtkRegistration.h>
 #include <irtkImageRigidRegistration.h>
 #include <irtkImageRigidRegistrationWithPadding.h>
 #include <irtkImageFunction.h>
