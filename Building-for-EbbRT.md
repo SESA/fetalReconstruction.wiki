@@ -1,106 +1,15 @@
-This is just a simple guideline using fetalReconstruction as an example for how to go ahead and building a small app for EbbRT.
+This is just a simple guideline using fetalReconstruction as an example for how to go ahead and building a small app for EbbRT. The small app is the StackRegistration function, which was originally part of the irtkReconstructionGPU.cc file.
 
-1. Decided to extract the StackRegistration function to port to EbbRT:  
-     #define NOMINMAX
-     #define _USE_MATH_DEFINES
+Quick Tips:
+"nm -C -u app" - to dump the symbols of your created binary and examine it to look for U or Undefined symbols that need to be resolved or supported by EbbRT
 
-     #include <irtkImage.h>
-     #include <irtkTransformation.h>
-     #include <irtkGaussianBlurring.h>
+./configure for gsl - ./configure --build=x86_64-unknown-linux-gnu --host=x86_64-pc-ebbrt CC=x86_64-pc-ebbrt-gcc CXX=x86_64-pc-ebbrt-g++ AR=x86_64-pc-ebbrt-ar LD=x86_64-pc-ebbrt-ld NM=x86_64-pc-ebbrt-nm RANLIB=x86_64-pc-ebbrt-ranlib --disable-shared --enable-static --disable-dependency-tracking 
 
-     #include <vector>
+./configure --disable-shared --enable-static --disable-dependency-tracking --host=x86_64-pc-ebbrt --target=x86_64-pc-ebbrt
 
-     #include <irtkResampling.h>
-     #include <irtkRegistration.h>
-#include <irtkImageRigidRegistration.h>
-#include <irtkImageRigidRegistrationWithPadding.h>
-#include <irtkImageFunction.h>
-#include <irtkTransformation.h>
-#include <math.h>
-#include <stdlib.h>
-
-using namespace std;
-
-class EbbParallelStackRegistrations {
-    vector<irtkRealImage>& stacks;
-    vector<irtkRigidTransformation>& stack_transformations;
-    irtkGreyImage& target;
-    irtkRigidTransformation& offset;
-    bool externalTemplate;
-    int templateNumber;
-
-public:
-    EbbParallelStackRegistrations(vector<irtkRealImage>& _stacks,
-			     vector<irtkRigidTransformation>& _stack_transformations,
-			     int _templateNumber,
-			     irtkGreyImage& _target,
-			     irtkRigidTransformation& _offset,
-			     bool _externalTemplate = false) :
-	
-	stacks(_stacks),
-	stack_transformations(_stack_transformations),
-	target(_target),
-	offset(_offset) {
-	    templateNumber = _templateNumber,
-		externalTemplate = _externalTemplate;
-	}
-	
-	void run()
-	{
-	    for (size_t i = 0; i != 1; ++i)
-	    {
-		//do not perform registration for template
-		if (i == templateNumber)
-		    continue;
-		
-		//rigid registration object
-		irtkImageRigidRegistrationWithPadding registration;
-		//irtkRigidTransformation transformation = stack_transformations[i];
-		
-		//set target and source (need to be converted to irtkGreyImage)
-		irtkGreyImage source = stacks[i];
-		
-		//include offset in trasformation   
-		irtkMatrix mo = offset.GetMatrix();
-		irtkMatrix m = stack_transformations[i].GetMatrix();
-		m = m*mo;
-		stack_transformations[i].PutMatrix(m);
-		
-		//perform rigid registration
-		registration.SetInput(&target, &source);
-		registration.SetOutput(&stack_transformations[i]);
-		if (externalTemplate)
-		{
-		    registration.GuessParameterThickSlicesNMI();
-		}
-		else
-		{
-		    registration.GuessParameterThickSlices();
-		}
-		registration.SetTargetPadding(0);
-		registration.Run();
-		
-		mo.Invert();
-		m = stack_transformations[i].GetMatrix();
-		m = m*mo;
-		stack_transformations[i].PutMatrix(m);
-	    }
-	}
-};
-    
-
-#ifdef __TEST_APP__
+libtool:
+/bin/bash ../libtool  --tag=CC   --mode=compile x86_64-pc-ebbrt-gcc -DHAVE_CONFIG_H -I. -I..     -g -O2 -c -o placeholder.lo placeholder.c
+/bin/bash ../libtool  --tag=CC   --mode=compile x86_64-pc-ebbrt-gcc -DHAVE_CONFIG_H -I. -I..     -g -O2 -c -o strdup.lo strdup.c
 
 
-vector<irtkRealImage> vs;
-vector<irtkRigidTransformation> vt;
-irtkGreyImage target;
-irtkRigidTransformation rt;
-
-int
-main(int argc, char **argv)
-{
-  EbbParallelStackRegistrations reg(vs, vt, 0, target, rt);
-  reg.run();
-}
-    
+  
