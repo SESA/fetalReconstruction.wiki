@@ -1,4 +1,4 @@
-32 CPU Threads:
+# 32 CPU Threads:
 Bias and Scale:		33.72 ms	(max = 53 ms)
 
 
