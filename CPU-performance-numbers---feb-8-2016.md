@@ -94,6 +94,7 @@ Superresolution:        14671.44 ms     (max = 17269 ms)
 overhead/setup:         106401 ms       (max = 106401 ms)
 .........overall time: 2457.795000 s........
 
+# 1 thread
 Bias and Scale:         310.76 ms       (max = 351 ms)
 CoeffInit:              229398.25 ms    (max = 612201 ms)
 EStep:                  721.0344828 ms  (max = 790 ms)
