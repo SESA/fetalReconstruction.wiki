@@ -94,4 +94,22 @@ Superresolution:        14671.44 ms     (max = 17269 ms)
 overhead/setup:         106401 ms       (max = 106401 ms)
 .........overall time: 2457.795000 s........
 
+Bias and Scale:         310.76 ms       (max = 351 ms)
+CoeffInit:              229398.25 ms    (max = 612201 ms)
+EStep:                  721.0344828 ms  (max = 790 ms)
+GaussianReconstruction: 7218 ms (max = 10565 ms)
+InitializeEM:           370 ms  (max = 370 ms)
+InitializeEMValues:     80 ms   (max = 89 ms)
+InitializeRS:           284.25 ms       (max = 295 ms)
+MStep:                  368.08 ms       (max = 401 ms)
+MaskVolume:             15 ms   (max = 15 ms)
+NormaliseBias:          0 ms    (max = 0 ms)
+Registration:           687726.3333 ms  (max = 713699 ms)
+RestoreSliceInt.:       121 ms  (max = 121 ms)
+ScaleVolume:            264 ms  (max = 264 ms)
+SimulateSlices:         20933.65517 ms  (max = 27848 ms)
+Superresolution:        27242.04 ms     (max = 32218 ms)
+overhead/setup:         185219 ms       (max = 185219 ms)
+.........overall time: 4338.008000 s........
+
 
