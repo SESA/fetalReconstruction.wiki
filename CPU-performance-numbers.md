@@ -113,4 +113,24 @@ Superresolution:        27242.04 ms     (max = 32218 ms)
 overhead/setup:         185219 ms       (max = 185219 ms)
 .........overall time: 4338.008000 s........
 
+# 1 thread for 4 masked_stacks
+Bias and Scale:         181.92 ms       (max = 196 ms)
+CoeffInit:              23705 ms        (max = 36600 ms)
+EStep:                  388.069 ms      (max = 448 ms)
+GaussianReconstruction: 1122.75 ms      (max = 1550 ms)
+InitializeEM:           172 ms  (max = 172 ms)
+InitializeEMValues:     40.75 ms        (max = 47 ms)
+InitializeRS:           160 ms  (max = 166 ms)
+MStep:                  211.24 ms       (max = 226 ms)
+MaskVolume:             1 ms    (max = 1 ms)
+NormaliseBias:          0 ms    (max = 0 ms)
+Registration:           44201 ms        (max = 45557 ms)
+RestoreSliceInt.:       35 ms   (max = 35 ms)
+ScaleVolume:            157 ms  (max = 157 ms)
+SimulateSlices:         3175.62 ms      (max = 3916 ms)
+Superresolution:        3144.76 ms      (max = 3682 ms)
+overhead/setup:         65384 ms        (max = 65384 ms)
+
+.........overall time: 424.961 s........
+
 
