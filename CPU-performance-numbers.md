@@ -132,5 +132,22 @@ Superresolution:        3144.76 ms      (max = 3682 ms)
 overhead/setup:         65384 ms        (max = 65384 ms)
 
 .........overall time: 424.961 s........
-
+# Run on cpu branch of fetalReconstruction with ebbrt commented out
+Bias and Scale:		192.08 ms	(max = 212 ms)
+CoeffInit:		23058.75 ms	(max = 34804 ms)
+EStep:			456.6206897 ms	(max = 492 ms)
+GaussianReconstruction:	1117.5 ms	(max = 1449 ms)
+InitializeEM:		166 ms	(max = 166 ms)
+InitializeEMValues:	42.25 ms	(max = 46 ms)
+InitializeRS:		165.5 ms	(max = 169 ms)
+MStep:			226.2 ms	(max = 239 ms)
+MaskVolume:		1 ms	(max = 1 ms)
+NormaliseBias:		0 ms	(max = 0 ms)
+Registration:		43402.66667 ms	(max = 44408 ms)
+RestoreSliceInt.:	35 ms	(max = 35 ms)
+ScaleVolume:		164 ms	(max = 164 ms)
+SimulateSlices:		3233.310345 ms	(max = 4058 ms)
+Superresolution:	3243.4 ms	(max = 3824 ms)
+overhead/setup:		63216 ms	(max = 63216 ms)
+.........overall time: 426.573000 s........
 
