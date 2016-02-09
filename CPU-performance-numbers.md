@@ -171,7 +171,7 @@ overhead/setup:         63052 ms        (max = 63052 ms)
 
 .........overall time: 675.834 s........
 
-# ebbrt 1 node 8 cpus
+# ebbrt 1 node 8 cpus - qemu craps out at > 12 cpus
 Bias and Scale:         185.84 ms       (max = 201 ms)
 CoeffInit:              92934.8 ms      (max = 133335 ms)
 EStep:                  447.655 ms      (max = 597 ms)
