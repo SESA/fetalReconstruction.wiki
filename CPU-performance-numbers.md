@@ -151,3 +151,22 @@ Superresolution:	3243.4 ms	(max = 3824 ms)
 overhead/setup:		63216 ms	(max = 63216 ms)
 .........overall time: 426.573000 s........
 
+#EbbRT with 4 nodes with 4 CPUs
+ias and Scale:         190.44 ms       (max = 220 ms)
+CoeffInit:              83963.5 ms      (max = 110149 ms)
+EStep:                  450.138 ms      (max = 510 ms)
+GaussianReconstruction: 1156.75 ms      (max = 1589 ms)
+InitializeEM:           162 ms  (max = 162 ms)
+InitializeEMValues:     47.25 ms        (max = 56 ms)
+InitializeRS:           177.25 ms       (max = 186 ms)
+MStep:                  228.76 ms       (max = 257 ms)
+MaskVolume:             1 ms    (max = 1 ms)
+NormaliseBias:          0 ms    (max = 0 ms)
+Registration:           45786 ms        (max = 47137 ms)
+RestoreSliceInt.:       40 ms   (max = 40 ms)
+ScaleVolume:            157 ms  (max = 157 ms)
+SimulateSlices:         3230.69 ms      (max = 4032 ms)
+Superresolution:        3183.72 ms      (max = 3744 ms)
+overhead/setup:         63052 ms        (max = 63052 ms)
+
+.........overall time: 675.834 s........
