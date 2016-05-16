@@ -3,10 +3,11 @@ Fast Volume Reconstruction from Motion Corrupted Stacks of 2D Slices
 Section IV-A: estimate relative amount of motion per stack of images - this is needed for reconstruction estimate correct alignment between slices
  * the code provides an automated method of finding the stack that all other stacks are aligned to (called the template stack)
  * in the example dataset, it seems they use the first stack as the stack that all other stacks are aligned to
- * in Figure 2, this is translated into 1) motion measurement of the stacks that produce a single template such that 2) image registration is done to align all other stacks to it (i.e. 3D rigid volumetric registration between all stacks and template stack to account for global transformations of region of interest)
+ * in Figure 2, this is translated into 1) motion measurement of the stacks that produce a single template such that 2) image registration is done to align all other stacks to it 
  * In code: StackRegistrations()
 
 Section IV-B: motion compensated transformation of scanned 2D slices into a 3D reconstruction volume (this is the final image that is returned)
+ * 3D rigid volumetric registration between all stacks and template stack to account for global transformations of region of interest
  * this steps figures out a transform such that a pixel in a 2D slice is able to be mapped to a particular voxel in the 3D reconstruction volume
  * it also updates the voxel value in the 3D volume based on some distribution of pixel values in the original 2D slices
  * in Figure 2, this would be the PSF-based volume update and the Slice to reconstructed volume transformation T
